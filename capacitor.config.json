@@ -1,0 +1,10 @@
+{
+  "appId": "com.pricewise.app",
+  "appName": "PriceWise",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "url": "https://ais-dev-wnodishhtwwczdg7bcinkc-378703549312.us-west2.run.app",
+    "cleartext": true
+  }
+}

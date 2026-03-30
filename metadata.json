@@ -1,0 +1,5 @@
+{
+  "name": "PriceWise",
+  "description": "A community-driven price comparison app with barcode scanning, photo uploads, and real-time offer tracking.",
+  "requestFramePermissions": ["camera"]
+}

@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product scanned by a user.",
+      "type": "object",
+      "properties": {
+        "barcode": { "type": "string", "description": "The unique barcode of the product." },
+        "name": { "type": "string", "description": "The name of the product." },
+        "description": { "type": "string", "description": "A brief description of the product." },
+        "category": { "type": "string", "description": "The category of the product." },
+        "photoUrl": { "type": "string", "description": "A URL to a photo of the product." },
+        "createdBy": { "type": "string", "description": "The UID of the user who first added the product." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the product was first added." }
+      },
+      "required": ["barcode", "name", "createdBy", "createdAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "A store where products are sold.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the store." },
+        "location": { "type": "string", "description": "The location/address of the store." },
+        "type": { "type": "string", "description": "The type of store (e.g., Supermarket, Convenience Store)." },
+        "createdBy": { "type": "string", "description": "The UID of the user who added the store." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the store was added." }
+      },
+      "required": ["name", "location", "type", "createdBy", "createdAt"]
+    },
+    "PriceReport": {
+      "title": "PriceReport",
+      "description": "A report of a product's price at a specific store.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "The barcode of the product." },
+        "storeId": { "type": "string", "description": "The ID of the store." },
+        "price": { "type": "number", "description": "The reported price." },
+        "isOffer": { "type": "boolean", "description": "Whether the price is a special offer." },
+        "offerEndDate": { "type": "string", "format": "date-time", "description": "The end date of the offer, if applicable." },
+        "reportedBy": { "type": "string", "description": "The UID of the user who reported the price." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the price was reported." }
+      },
+      "required": ["productId", "storeId", "price", "reportedBy", "timestamp"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's unique ID." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "photoURL": { "type": "string", "description": "The user's profile photo URL." },
+        "reputation": { "type": "integer", "description": "The user's reputation score." },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "When the user joined." }
+      },
+      "required": ["uid", "email", "reputation", "joinedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{barcode}": {
+      "schema": "Product",
+      "description": "Collection of products indexed by barcode."
+    },
+    "/stores/{storeId}": {
+      "schema": "Store",
+      "description": "Collection of stores."
+    },
+    "/priceReports/{reportId}": {
+      "schema": "PriceReport",
+      "description": "Collection of price reports."
+    },
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles."
+    }
+  }
+}
